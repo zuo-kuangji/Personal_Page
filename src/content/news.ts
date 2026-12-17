@@ -9,6 +9,15 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    month: "2026-12",
+    text: "Gaze2Act was accepted to ICLR 2027.",
+    textZh: "Gaze2Act 已被 ICLR 2027 录取。",
+    links: [
+      { label: "paper", href: "https://openreview.net/forum?id=lDEbqJFnnw" },
+      { label: "project", href: "https://zuo-kuangji.github.io/Gaze2Act/" },
+    ],
+  },
+  {
     month: "2026-11",
     text: "Released ODE Policy: robot learning via action dynamics, not actions.",
     textZh: "发布 ODE Policy：让机器人学习动作的动力学，而不是动作本身。",
