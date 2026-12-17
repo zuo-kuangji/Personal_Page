@@ -4,6 +4,7 @@ export type NewsItem = {
   month: string;
   text: string;
   textZh: string;
+  highlighted?: boolean;
   links?: { label: "paper" | "project" | "code"; href: string }[];
 };
 
@@ -12,10 +13,7 @@ export const news: NewsItem[] = [
     month: "2026-12",
     text: "Gaze2Act was accepted to ICLR 2027.",
     textZh: "Gaze2Act 已被 ICLR 2027 录取。",
-    links: [
-      { label: "paper", href: "https://openreview.net/forum?id=lDEbqJFnnw" },
-      { label: "project", href: "https://zuo-kuangji.github.io/Gaze2Act/" },
-    ],
+    highlighted: true,
   },
   {
     month: "2026-11",

@@ -15,7 +15,7 @@ const labels = ui[lang].linkLabels;
     news.map((item) => (
       <li class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 text-[0.95rem] leading-7">
         <span class="tabular-nums text-muted">{formatMonth(item.month, lang)}</span>
-        <span class="text-ink/90">
+        <span class={item.highlighted ? "text-red-700" : "text-ink/90"}>
           {lang === "zh" ? item.textZh : item.text}
           {item.links?.map((link) => (
             <>
