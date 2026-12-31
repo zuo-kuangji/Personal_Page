@@ -7,7 +7,7 @@ import { formatMonth } from "../i18n";
 /** Markdown -> plain text (drops **bold** and [link](url) syntax). */
 export const plain = (md: string) => md.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[(.+?)\]\((.+?)\)/g, "$1");
 
-export const summary = `${profile.name} (${profile.chineseName}) is a graduate researcher at MARS Lab, Nanyang Technological University (NTU), Singapore, advised by ${profile.advisor.name}. Research: embodied AI for humanoid robots, including vision-language-action (VLA) models, world action models (WAM), robot action generation (ODE Policy, Δ Flow Matching, UCA-Flow), humanoid locomotion, and gaze-based human-robot interaction (Gaze2Act). Builds and tests policies on real hardware, mainly humanoids with dexterous hands, including whole-body teleoperation and real-robot deployment.`;
+export const summary = `${profile.name} (${profile.chineseName}) conducts research at ${profile.affiliation}, advised by ${profile.advisor.name}. Research: embodied AI for humanoid robots, including vision-language-action (VLA) models, world action models (WAM), robot action generation (ODE Policy, Δ Flow Matching, UCA-Flow), humanoid locomotion, and gaze-based human-robot interaction (Gaze2Act). Builds and tests policies on real hardware, mainly humanoids with dexterous hands, including whole-body teleoperation and real-robot deployment.`;
 
 const authorLine = (authors: string[]) => authors.join(", ");
 const papers = sections.flatMap((section) => section.papers);
@@ -34,7 +34,8 @@ export function llmsTxt() {
     `- Homepage: ${profile.homepage}/`,
     `- Full profile in Markdown: ${profile.homepage}/index.md`,
     `- Chinese homepage (中文主页): ${profile.homepage}/zh/`,
-    ...profile.links.map((l) => `- ${l.label}: ${l.href.replace("mailto:", "")}`),
+    `- Email: ${profile.email}`,
+    ...profile.links.map((l) => `- ${l.label}: ${l.href}`),
     "",
   ];
   return lines.join("\n");
@@ -44,7 +45,7 @@ export function indexMd() {
   const lines = [
     `# ${profile.name} (${profile.chineseName})`,
     "",
-    `${profile.role}, ${profile.affiliation}. Homepage: ${profile.homepage}/`,
+    `${profile.affiliation}. Homepage: ${profile.homepage}/`,
     "",
     ...profile.bio.flatMap((p) => [p, ""]),
     "## Hands-on experience",
@@ -77,6 +78,7 @@ export function indexMd() {
     ]),
     "## Contact",
     "",
+    `- Email: \`${profile.email}\``,
     ...profile.links.map((l) => `- [${l.label}](${l.href})`),
     "",
   ];

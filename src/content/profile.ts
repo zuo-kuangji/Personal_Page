@@ -2,7 +2,6 @@ export const profile = {
   name: "Kuangji Zuo",
   displayName: "ZUO Kuangji",
   chineseName: "左匡济",
-  role: "Graduate researcher",
   affiliation: "MARS Lab, Nanyang Technological University, Singapore",
   advisor: {
     name: "Prof. Jianfei Yang",
@@ -14,14 +13,14 @@ export const profile = {
   location: "Singapore",
   /** Bio in Markdown (**bold**, [links](url)); reused by the page, llms.txt and index.md. */
   bio: [
-    "I am a graduate researcher at **MARS Lab**, Nanyang Technological University, advised by [Prof. Jianfei Yang](https://marsyang.site/).",
+    "I am advised by [Prof. Jianfei Yang](https://marsyang.site/) at **MARS Lab**, Nanyang Technological University.",
     "My research lies at the intersection of **robot learning** and **humanoid robotics**, with a focus on **vision-language-action (VLA) models**, **world action models**, and **generative action policies** such as flow matching and neural ODEs. I am also interested in **human-robot interaction**, especially how people can guide robots through gaze and language.",
     "I build and test these policies on real hardware, mainly **humanoids with dexterous hands**.",
   ],
   handsOn: ["Humanoids", "Dexterous hands", "Whole-body teleoperation", "Real-robot deployment"],
   /** Chinese bio, same Markdown rules as `bio`. */
   bioZh: [
-    "我是南洋理工大学 **MARS Lab** 的研究生研究员，导师是 [Jianfei Yang 教授](https://marsyang.site/)。",
+    "我在南洋理工大学 **MARS Lab** 开展研究，导师是 [Jianfei Yang 教授](https://marsyang.site/)。",
     "我的研究方向是**机器人学习**与**人形机器人**的交叉，重点关注**视觉-语言-动作（VLA）模型**、**世界动作模型**，以及流匹配（flow matching）、神经 ODE 等**生成式动作策略**。我也关注**人机交互**，尤其是人如何通过注视和语言来引导机器人。",
     "这些策略我都在真实硬件上搭建和测试，主要是**带灵巧手的人形机器人**。",
   ],
@@ -59,7 +58,6 @@ export const profile = {
     "Nanyang Technological University",
   ],
   links: [
-    { label: "Email", href: "mailto:kuangji001@e.ntu.edu.sg" },
     { label: "Google Scholar", href: "https://scholar.google.com/citations?user=w64ThA4AAAAJ&hl=zh-CN&oi=sra" },
     { label: "GitHub", href: "https://github.com/zuo-kuangji" },
     { label: "LinkedIn", href: "https://sg.linkedin.com/in/kuangjizuo/en" },

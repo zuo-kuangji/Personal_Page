@@ -29,8 +29,7 @@ const structuredData = {
   description: lang === "zh" ? t.description : summary,
   url: pageUrl,
   image: `${profile.homepage}${profile.portrait}`,
-  email: `mailto:${profile.email}`,
-  jobTitle: profile.role,
+  email: profile.email,
   workLocation: { "@type": "Place", name: profile.location },
   affiliation: {
     "@type": "Organization",

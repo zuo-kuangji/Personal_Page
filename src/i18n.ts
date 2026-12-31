@@ -11,8 +11,7 @@ export const ui = {
   en: {
     title: "Kuangji Zuo (左匡济) | Humanoid Robots, Dexterous Hands, Embodied AI",
     description:
-      "Kuangji Zuo (左匡济), graduate researcher at NTU MARS Lab. Embodied AI for humanoid robots and dexterous hands: VLA and world action models, robot action generation (ODE Policy, Δ-flow, UCA-Flow), humanoid locomotion, and gaze-based human-robot interaction (Gaze2Act).",
-    subtitle: "Graduate Researcher · MARS Lab, NTU Singapore",
+      "Kuangji Zuo (左匡济) conducts research at NTU MARS Lab on embodied AI for humanoid robots and dexterous hands, including VLA and world action models, robot action generation (ODE Policy, Δ-flow, UCA-Flow), humanoid locomotion, and gaze-based human-robot interaction (Gaze2Act).",
     about: "About Me",
     news: "News",
     publications: "Publications",
@@ -33,8 +32,7 @@ export const ui = {
   zh: {
     title: "左匡济 Kuangji Zuo | 人形机器人、灵巧手、具身智能",
     description:
-      "左匡济（Kuangji Zuo），南洋理工大学 MARS Lab 研究生研究员。研究具身智能与人形机器人：视觉-语言-动作（VLA）模型、世界动作模型、机器人动作生成（ODE Policy、Δ-flow、UCA-Flow）、人形机器人运动控制，以及基于注视的人机交互（Gaze2Act）。",
-    subtitle: "研究生研究员 · 新加坡南洋理工大学 MARS Lab",
+      "左匡济（Kuangji Zuo）在南洋理工大学 MARS Lab 开展具身智能与人形机器人研究，方向包括视觉-语言-动作（VLA）模型、世界动作模型、机器人动作生成（ODE Policy、Δ-flow、UCA-Flow）、人形机器人运动控制，以及基于注视的人机交互（Gaze2Act）。",
     about: "关于我",
     news: "动态",
     publications: "论文",

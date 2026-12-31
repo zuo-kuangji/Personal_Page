@@ -70,7 +70,6 @@ const inline = (md: string) =>
             )
           }
         </h1>
-        <p class="mt-0.5 text-[0.92rem] text-muted">{t.subtitle}</p>
       </div>
     </div>
 
@@ -91,10 +90,11 @@ const inline = (md: string) =>
       </ul>
 
       <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+        <span class="font-medium text-ink">{profile.email}</span>
         {
           profile.links.map((link) => (
             <a class="link font-medium" href={link.href} rel="me">
-              {lang === "zh" && link.label === "Email" ? "邮箱" : link.label}
+              {link.label}
             </a>
           ))
         }
