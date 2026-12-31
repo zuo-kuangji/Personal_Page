@@ -55,9 +55,10 @@ export function indexMd() {
     "## News",
     "",
     ...news.map((item) => {
+      const related = item.basedOn ? ` It builds on ${item.basedOn.title} ([${item.basedOn.venue} ${item.basedOn.year}](${item.basedOn.href})).` : "";
       const credit = item.collaborator ? ` In collaboration with [${item.collaborator.name}](${item.collaborator.href}).` : "";
       const links = item.links?.map((link) => ` [${link.label}](${link.href})`).join("") ?? "";
-      return `- **${formatMonth(item.month, "en")}** ${item.text}${credit}${links}`;
+      return `- **${formatMonth(item.month, "en")}** ${item.text}${related}${credit}${links}`;
     }),
     "",
     "## Publications",

@@ -1,4 +1,5 @@
 ---
+import VenueBadge from "./VenueBadge.astro";
 import { news } from "../content/news";
 import { formatMonth, ui, type Lang } from "../i18n";
 
@@ -17,6 +18,19 @@ const { linkLabels: labels, collaboration } = ui[lang];
         <span class="tabular-nums text-muted">{formatMonth(item.month, lang)}</span>
         <span class={item.highlighted ? "font-semibold text-red-700" : "text-ink/90"}>
           {lang === "zh" ? item.textZh : item.text}
+          {item.basedOn && (
+            <>
+              {lang === "zh" ? " 这项工作基于 " : " It builds on "}
+              {item.basedOn.title}{" "}
+              <a
+                class="inline-block rounded hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                href={item.basedOn.href}
+              >
+                <VenueBadge venue={item.basedOn.venue} year={item.basedOn.year} lang={lang} />
+              </a>
+              {lang === "zh" ? "。" : "."}
+            </>
+          )}
           {item.collaborator && (
             <>
               {collaboration.before}

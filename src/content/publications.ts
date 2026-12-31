@@ -25,6 +25,13 @@ export type RelatedPaper = PublicationVenue & {
   href: string;
 };
 
+export const a2aFlowMatching: RelatedPaper = {
+  title: "Action-to-Action Flow Matching (A2A)",
+  venue: "RSS",
+  year: 2026,
+  href: "https://roboticsproceedings.org/rss22/p209.html",
+};
+
 export function formatVenue({ venue, year }: PublicationVenue) {
   return `${venues[venue].name}, ${year}`;
 }
@@ -128,12 +135,7 @@ const researchAreas: { title: string; papers: Publication[] }[] = [
         ],
         venue: "arXiv",
         year: 2026,
-        basedOn: {
-          title: "Action-to-Action Flow Matching (A2A)",
-          venue: "RSS",
-          year: 2026,
-          href: "https://roboticsproceedings.org/rss22/p209.html",
-        },
+        basedOn: a2aFlowMatching,
         tags: ["Flow Matching", "VLA", "WAM", "One-Step"],
         image: "/images/delta-flow-teaser.jpg",
         clip: "delta-flow",

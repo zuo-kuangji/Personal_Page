@@ -1,3 +1,5 @@
+import { a2aFlowMatching, type RelatedPaper } from "./publications";
+
 // Newest first. `month` is "YYYY-MM"; it is shown as "Nov 2026" / "2026.11".
 // Write each item in English (`text`) and Chinese (`textZh`).
 export type NewsItem = {
@@ -5,6 +7,7 @@ export type NewsItem = {
   text: string;
   textZh: string;
   highlighted?: boolean;
+  basedOn?: RelatedPaper;
   collaborator?: { name: string; href: string };
   links?: { label: "paper" | "project" | "code"; href: string }[];
 };
@@ -48,6 +51,7 @@ export const news: NewsItem[] = [
     month: "2026-10",
     text: "Released Δ Flow Matching for Robot Foundation Models.",
     textZh: "发布 Δ Flow Matching：从近期历史出发的机器人基础模型流匹配。",
+    basedOn: a2aFlowMatching,
     links: [
       { label: "paper", href: "https://arxiv.org/abs/2610.15794" },
       { label: "project", href: "https://zuo-kuangji.github.io/delta-flow/" },
