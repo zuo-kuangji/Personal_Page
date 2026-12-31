@@ -5,6 +5,7 @@ export type NewsItem = {
   text: string;
   textZh: string;
   highlighted?: boolean;
+  collaborator?: { name: string; href: string };
   links?: { label: "paper" | "project" | "code"; href: string }[];
 };
 
@@ -14,6 +15,25 @@ export const news: NewsItem[] = [
     text: "Gaze2Act was accepted to ICLR 2027.",
     textZh: "Gaze2Act 已被 ICLR 2027 录取。",
     highlighted: true,
+  },
+  {
+    month: "2026-12",
+    text: "Released Humanoid World, a sim-to-real benchmark for humanoid loco-manipulation.",
+    textZh: "发布 Humanoid World，一个面向人形机器人移动操作的仿真到真机基准。",
+    collaborator: { name: "Sharpa", href: "https://www.sharpa.com/" },
+    links: [
+      { label: "paper", href: "https://arxiv.org/abs/2612.11498" },
+      { label: "project", href: "https://humanoidworld.github.io/" },
+    ],
+  },
+  {
+    month: "2026-12",
+    text: "Released SuperServo, which combines foundation-model planning with precise robot control.",
+    textZh: "发布 SuperServo，将基础模型的规划与机器人的精确控制结合。",
+    links: [
+      { label: "paper", href: "https://arxiv.org/abs/2612.28275" },
+      { label: "project", href: "https://jiajindou.com/precise-control/" },
+    ],
   },
   {
     month: "2026-11",

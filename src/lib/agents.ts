@@ -1,7 +1,7 @@
 // Plain-text and Markdown views of the profile, for search engines and AI agents.
 import { profile } from "../content/profile";
 import { news } from "../content/news";
-import { sections } from "../content/publications";
+import { formatVenue, sections } from "../content/publications";
 import { formatMonth } from "../i18n";
 
 /** Markdown -> plain text (drops **bold** and [link](url) syntax). */
@@ -25,7 +25,8 @@ export function llmsTxt() {
     "",
     ...papers.map((pub) => {
       const links = pub.links.map((l) => `${l.label}: ${l.href}`).join(" · ");
-      return `- ${pub.title} — ${pub.venue}. Area: ${pub.section}. Tags: ${pub.tags.join(", ")}. ${links}`;
+      const related = pub.basedOn ? ` Builds on ${pub.basedOn.title} (${pub.basedOn.venue} ${pub.basedOn.year}): ${pub.basedOn.href}` : "";
+      return `- ${pub.title} — ${formatVenue(pub)}. Area: ${pub.section}. Tags: ${pub.tags.join(", ")}. ${links}${related}`;
     }),
     "",
     "## Links",
@@ -52,7 +53,11 @@ export function indexMd() {
     "",
     "## News",
     "",
-    ...news.map((n) => `- **${formatMonth(n.month, "en")}**: ${n.text}${n.links ? " " + n.links.map((l) => `[${l.label}](${l.href})`).join(" ") : ""}`),
+    ...news.map((item) => {
+      const credit = item.collaborator ? ` In collaboration with [${item.collaborator.name}](${item.collaborator.href}).` : "";
+      const links = item.links?.map((link) => ` [${link.label}](${link.href})`).join("") ?? "";
+      return `- **${formatMonth(item.month, "en")}** ${item.text}${credit}${links}`;
+    }),
     "",
     "## Publications",
     "",
@@ -64,7 +69,8 @@ export function indexMd() {
       ...section.papers.flatMap((pub) => [
         `- **${pub.title}**  `,
         `  ${authorLine(pub.authors).replace(profile.name, `**${profile.name}**`)}  `,
-        `  *${pub.venue}*. ${pub.links.map((l) => `[${l.label}](${l.href})`).join(" · ")}  `,
+        `  *${formatVenue(pub)}*. ${pub.links.map((l) => `[${l.label}](${l.href})`).join(" · ")}  `,
+        ...(pub.basedOn ? [`  Builds on [${pub.basedOn.title}](${pub.basedOn.href}) (${pub.basedOn.venue} ${pub.basedOn.year}).  `] : []),
         `  Tags: ${pub.tags.join(", ")}`,
         "",
       ]),

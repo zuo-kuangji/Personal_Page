@@ -1,5 +1,6 @@
 ---
 import Authors from "./Authors.astro";
+import VenueBadge from "./VenueBadge.astro";
 import { sections } from "../content/publications";
 import { ui, type Lang } from "../i18n";
 
@@ -8,12 +9,26 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const labels: Record<string, string> = ui[lang].linkLabels;
+const t = ui[lang];
+const labels: Record<string, string> = t.linkLabels;
+const legend = ["ICLR", "NeurIPS", "CoRL", "IROS", "RSS", "arXiv"] as const;
 
 const linkClass = "text-ink underline decoration-rule underline-offset-4 hover:text-accent";
 const mainLink = (links: { label: string; href: string }[]) =>
   links.find((l) => l.label === "Project")?.href ?? links[0].href;
 ---
+
+<div class="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2">
+  <span id="venue-legend" class="text-[0.82rem] font-medium text-muted">{t.venueLegend}</span>
+  <ul aria-labelledby="venue-legend" class="flex flex-wrap items-center gap-1.5">
+    {legend.map((venue) => (
+      <li class="inline-flex items-center gap-1">
+        <VenueBadge venue={venue} lang={lang} />
+        {venue === "RSS" && <span class="mr-1 text-[0.72rem] text-muted">({t.citedVenue})</span>}
+      </li>
+    ))}
+  </ul>
+</div>
 
 {
   sections.map((section) => (
@@ -51,20 +66,23 @@ const mainLink = (links: { label: string; href: string }[]) =>
             <div>
               <h4 class:list={["leading-snug text-ink", section.compact ? "font-medium" : "font-semibold"]}>
                 {pub.title}
-                {pub.badge && (
-                  <span class="ml-1.5 inline-block rounded bg-accent/10 px-1.5 py-0.5 align-middle text-[0.7rem] font-semibold text-accent">
-                    {pub.badge}
-                  </span>
-                )}
+                {" "}
+                <VenueBadge venue={pub.venue} year={pub.year} lang={lang} />
               </h4>
               <div class="mt-1">
                 <Authors authors={pub.authors} />
               </div>
+              {pub.basedOn && (
+                <p class="mt-1 text-[0.88rem] leading-6 text-muted">
+                  {t.basedOn}{" "}
+                  <a class={linkClass} href={pub.basedOn.href}>{pub.basedOn.title}</a>{" "}
+                  <VenueBadge venue={pub.basedOn.venue} year={pub.basedOn.year} lang={lang} />
+                </p>
+              )}
               <p class="mt-0.5 text-[0.88rem] text-muted">
-                <span class="italic">{pub.venue}</span>
-                {pub.links.map((link) => (
+                {pub.links.map((link, index) => (
                   <>
-                    <span class="mx-1.5 text-rule">/</span>
+                    {index > 0 && <span aria-hidden="true" class="mx-1.5 text-rule">/</span>}
                     <a class={linkClass} href={link.href}>{labels[link.label] ?? link.label}</a>
                   </>
                 ))}

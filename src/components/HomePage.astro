@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading.astro";
 import NewsList from "./NewsList.astro";
 import PublicationList from "./PublicationList.astro";
 import { profile, sameAsLinks } from "../content/profile";
-import { sections } from "../content/publications";
+import { formatVenue, sections } from "../content/publications";
 import { plain, summary } from "../lib/agents";
 import { langs, ui, type Lang } from "../i18n";
 
@@ -50,8 +50,9 @@ const structuredData = {
       headline: plain(pub.title),
       url: pub.links[0]?.href,
       author: pub.authors.map((author) => ({ "@type": "Person", name: authorName(author) })),
-      datePublished: pub.venue.match(/\d{4}/)?.[0],
-      publication: pub.venue,
+      datePublished: String(pub.year),
+      publication: formatVenue(pub),
+      citation: pub.basedOn?.href,
       about: section.title,
       keywords: pub.tags.join(", "),
     })),

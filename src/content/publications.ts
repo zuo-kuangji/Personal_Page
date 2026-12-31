@@ -1,12 +1,36 @@
 // Author marks: * equal contribution, † corresponding author.
 // "Kuangji Zuo" is bolded automatically wherever it appears.
 
-export type Publication = {
+export const venues = {
+  ICLR: { name: "International Conference on Learning Representations (ICLR)", label: "ICLR", color: "iclr" },
+  NeurIPS: { name: "Conference on Neural Information Processing Systems (NeurIPS)", label: "NeurIPS", color: "neurips" },
+  CoRL: { name: "Conference on Robot Learning (CoRL)", label: "CoRL", color: "corl" },
+  IROS: { name: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)", label: "IROS", color: "iros" },
+  RSS: { name: "Robotics: Science and Systems (RSS)", label: "RSS", color: "rss" },
+  arXiv: { name: "arXiv preprint", label: "Preprint", color: "preprint" },
+  preprint: { name: "Preprint", label: "Preprint", color: "preprint" },
+} as const;
+
+export type Venue = keyof typeof venues;
+
+type PublicationVenue = {
+  venue: Venue;
+  year: number;
+};
+
+export type RelatedPaper = PublicationVenue & {
+  title: string;
+  href: string;
+};
+
+export function formatVenue({ venue, year }: PublicationVenue) {
+  return `${venues[venue].name}, ${year}`;
+}
+
+export type Publication = PublicationVenue & {
   title: string;
   authors: string[];
-  venue: string;
-  /** Highlighted venue tag, e.g. for accepted papers. */
-  badge?: string;
+  basedOn?: RelatedPaper;
   tags: string[];
   image: string;
   /** Optional clip shown on hover: public/videos/<clip>.mp4 (poster <clip>.jpg). Only for papers with an official video. */
@@ -24,16 +48,75 @@ export type Section = {
 
 export const sections: Section[] = [
   {
-    title: "Robot Policy Learning",
-    titleZh: "机器人策略学习",
+    title: "Humanoid Robotics",
+    titleZh: "人形机器人",
     papers: [
+      {
+        title: "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
+        authors: [
+          "Kuangji Zuo*", "Jiaqi Bai*", "Zhuoyuan Yu*", "Wenqi Liang", "Chuhao Zhou", "Bofan Lyu",
+          "Hengyu Dai", "Junpeng Zhang", "Tong Li", "Yiyan He", "Zhiqin Zhang", "Fengrui Huang",
+          "Wenrui Hu", "Daoyuan Zhu", "Yuhang Zhang", "Yuman Gao", "Jindou Jia", "Jiahua Dong†",
+          "Jianfei Yang†",
+        ],
+        venue: "arXiv",
+        year: 2026,
+        tags: ["Humanoid", "Loco-Manipulation", "Dexterous Manipulation", "Sim-to-Real"],
+        image: "/images/humanoid-world-teaser.jpg",
+        links: [
+          { label: "Paper", href: "https://arxiv.org/abs/2612.11498" },
+          { label: "Project", href: "https://humanoidworld.github.io/" },
+          { label: "Code", href: "https://github.com/NTUMARS/HumanoidWorld/" },
+          { label: "Data", href: "https://huggingface.co/datasets/ntumars/HumanoidWorld" },
+        ],
+      },
+      {
+        title: "ADAPT: Analytical Disturbance-Aware Policy Training for Humanoid Locomotion",
+        authors: [
+          "Bofan Lyu*", "Jindou Jia*", "Kuangji Zuo", "Yanshuo Lu", "Shijia Han", "Gen Li",
+          "Boyu Ma", "Jingliang Li", "Geng Li", "Jianfei Yang†",
+        ],
+        venue: "CoRL",
+        year: 2026,
+        tags: ["Humanoid", "RL", "Disturbance Estimation"],
+        image: "/images/adapt-overview.jpg",
+        clip: "adapt",
+        links: [
+          { label: "Paper", href: "https://arxiv.org/abs/2606.16542" },
+          { label: "Project", href: "https://blyu413.github.io/adapt-locomotion/" },
+          { label: "Code", href: "https://github.com/blyu413/ADAPT" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Robot Learning and Control",
+    titleZh: "机器人学习与控制",
+    papers: [
+      {
+        title: "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?",
+        authors: [
+          "Jindou Jia*†", "Tuo An*", "Kuangji Zuo*", "Zhuoyuan Yu*", "Jingliang Li",
+          "Bofan Lyu", "Jiaqi Bai", "Jiahua Dong", "Jianfei Yang†",
+        ],
+        venue: "arXiv",
+        year: 2026,
+        tags: ["Robot-Use Agent", "Trajectory Planning", "Precise Control"],
+        image: "/images/superservo-precision.jpg",
+        links: [
+          { label: "Paper", href: "https://arxiv.org/abs/2612.28275" },
+          { label: "Project", href: "https://jiajindou.com/precise-control/" },
+          { label: "Code", href: "https://github.com/JIAjindou/SuperServo" },
+        ],
+      },
       {
         title: "ODE Policy: Robot Learning via Action Dynamics, Not Actions",
         authors: [
           "Jindou Jia*", "Jingliang Li*", "Kuangji Zuo*", "Tuo An*", "Yuxuan Hu", "Mengfei Zhao",
           "Bofan Lyu", "Jiaqi Bai", "Daoyuan Zhu", "Hengyu Dai", "Junpeng Zhang", "Jianfei Yang†",
         ],
-        venue: "arXiv preprint, 2026",
+        venue: "arXiv",
+        year: 2026,
         tags: ["Neural ODE", "VLA", "WAM", "RL", "Humanoid"],
         image: "/images/ode-policy-teaser.jpg",
         clip: "ode-policy",
@@ -49,7 +132,14 @@ export const sections: Section[] = [
           "Kuangji Zuo*", "Tuo An*", "Xinying Guo", "Gen Li", "Mengfei Zhao", "Jiaqi Bai",
           "Bofan Lyu", "Zhuoyuan Yu", "Jinghan Yang", "Jiayi Li", "Jindou Jia†", "Jianfei Yang†",
         ],
-        venue: "arXiv preprint, 2026",
+        venue: "arXiv",
+        year: 2026,
+        basedOn: {
+          title: "Action-to-Action Flow Matching (A2A)",
+          venue: "RSS",
+          year: 2026,
+          href: "https://roboticsproceedings.org/rss22/p209.html",
+        },
         tags: ["Flow Matching", "VLA", "WAM", "One-Step"],
         image: "/images/delta-flow-teaser.jpg",
         links: [
@@ -64,7 +154,8 @@ export const sections: Section[] = [
           "Jindou Jia*", "Tuo An*", "Yuxuan Hu*", "Mengfei Zhao*", "Gen Li", "Kuangji Zuo",
           "Jiaqi Bai", "Bofan Lyu", "Jingliang Li", "Yilun Du", "Jianfei Yang†",
         ],
-        venue: "Preprint, 2026",
+        venue: "preprint",
+        year: 2026,
         tags: ["Visuomotor Policy", "Uncertainty", "Multimodality"],
         image: "/images/aura-framework.jpg",
         clip: "aura",
@@ -79,8 +170,8 @@ export const sections: Section[] = [
           "Xinyu Zhou*", "Zikun Cai*", "Kuangji Zuo", "Gen Li", "Boyu Ma", "Yanshuo Lu",
           "Yutong Song", "Mingqi Yuan", "Jiayu Chen†", "Jianfei Yang†",
         ],
-        venue: "Conference on Robot Learning (CoRL), 2026",
-        badge: "CoRL 2026",
+        venue: "CoRL",
+        year: 2026,
         tags: ["Flow Matching", "Visuomotor Policy", "One-Step"],
         image: "/images/uca-flow-figure.jpg",
         clip: "uca-flow",
@@ -96,8 +187,8 @@ export const sections: Section[] = [
           "Jiaqi Bai*", "Jindou Jia*", "Yuxuan Hu", "Gen Li", "Xiangyu Chen", "Tuo An",
           "Kuangji Zuo", "Jianfei Yang†",
         ],
-        venue: "Conference on Neural Information Processing Systems (NeurIPS), 2026",
-        badge: "NeurIPS 2026",
+        venue: "NeurIPS",
+        year: 2026,
         tags: ["Visuomotor Policy", "Flow Matching", "One-Step"],
         image: "/images/flash-teaser.jpg",
         clip: "flash",
@@ -105,29 +196,6 @@ export const sections: Section[] = [
           { label: "Paper", href: "https://arxiv.org/abs/2605.15492" },
           { label: "Project", href: "https://b1ue-jay.github.io/FLASH/" },
           { label: "Code", href: "https://github.com/B1ue-Jay/FLASH" },
-        ],
-      },
-    ],
-  },
-  {
-    title: "Humanoid Locomotion",
-    titleZh: "人形机器人运动控制",
-    papers: [
-      {
-        title: "ADAPT: Analytical Disturbance-Aware Policy Training for Humanoid Locomotion",
-        authors: [
-          "Bofan Lyu*", "Jindou Jia*", "Kuangji Zuo", "Yanshuo Lu", "Shijia Han", "Gen Li",
-          "Boyu Ma", "Jingliang Li", "Geng Li", "Jianfei Yang†",
-        ],
-        venue: "Conference on Robot Learning (CoRL), 2026",
-        badge: "CoRL 2026",
-        tags: ["Humanoid", "RL", "Disturbance Estimation"],
-        image: "/images/adapt-overview.jpg",
-        clip: "adapt",
-        links: [
-          { label: "Paper", href: "https://arxiv.org/abs/2606.16542" },
-          { label: "Project", href: "https://blyu413.github.io/adapt-locomotion/" },
-          { label: "Code", href: "https://github.com/blyu413/ADAPT" },
         ],
       },
     ],
@@ -143,8 +211,8 @@ export const sections: Section[] = [
           "Kuangji Zuo*", "Gen Li*", "Bofan Lyu", "Yanshuo Lu", "Boyu Ma", "Shijia Han",
           "Xinyu Zhou", "Xichen Yuan", "Chuhao Zhou", "Jiaqi Bai", "Geng Li", "Jianfei Yang†",
         ],
-        venue: "International Conference on Learning Representations (ICLR), 2027",
-        badge: "ICLR 2027",
+        venue: "ICLR",
+        year: 2027,
         tags: ["VLA", "Gaze", "Humanoid"],
         image: "/images/gaze2act-poster.jpg",
         clip: "gaze2act",
@@ -160,8 +228,8 @@ export const sections: Section[] = [
           "Yanshuo Lu", "Yuxuan Hu", "Shenghai Yuan", "Xinyu Zhou", "Kuangji Zuo", "Bofan Lyu",
           "XiChen Yuan", "Jianfei Yang†",
         ],
-        venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026",
-        badge: "IROS 2026",
+        venue: "IROS",
+        year: 2026,
         tags: ["mmWave", "Humanoid", "Fall Detection"],
         image: "/images/emfall-figure.jpg",
         clip: "em-fall",

@@ -1,0 +1,66 @@
+---
+import { formatVenue, venues, type Venue } from "../content/publications";
+import { ui, type Lang } from "../i18n";
+
+interface Props {
+  venue: Venue;
+  year?: number;
+  lang: Lang;
+}
+
+const { venue, year, lang } = Astro.props;
+const { color, name, label } = venues[venue];
+const text = color === "preprint" ? ui[lang].preprint : label;
+---
+
+<span
+  class="venue-badge inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 align-middle text-[0.75rem] font-bold leading-tight"
+  data-venue={color}
+  title={year ? formatVenue({ venue, year }) : name}
+>
+  <span class="venue-icon" aria-hidden="true"></span>
+  {text}{year && ` ${year}`}
+</span>
+
+<style>
+  .venue-badge {
+    background: #eceff1;
+    color: #424b54;
+  }
+
+  .venue-badge[data-venue="iclr"] {
+    background: #f9e5e3;
+    color: #972921;
+  }
+
+  .venue-badge[data-venue="neurips"] {
+    background: #f0e8fa;
+    color: #663599;
+  }
+
+  .venue-badge[data-venue="corl"] {
+    background: #e1f2ec;
+    color: #176048;
+  }
+
+  .venue-badge[data-venue="iros"] {
+    background: #e4eefb;
+    color: #23578e;
+  }
+
+  .venue-badge[data-venue="rss"] {
+    background: #fbedd5;
+    color: #795015;
+  }
+
+  .venue-icon {
+    background: currentColor;
+    width: 0.75em;
+    height: 0.85em;
+    clip-path: polygon(0 0, 16% 0, 100% 12%, 75% 37%, 100% 62%, 16% 50%, 16% 100%, 0 100%);
+  }
+
+  [data-venue="preprint"] .venue-icon {
+    clip-path: polygon(12% 0, 62% 0, 90% 28%, 90% 100%, 12% 100%);
+  }
+</style>

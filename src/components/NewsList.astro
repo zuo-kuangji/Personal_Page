@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const labels = ui[lang].linkLabels;
+const { linkLabels: labels, collaboration } = ui[lang];
 ---
 
 <ul class="space-y-2.5">
@@ -15,8 +15,20 @@ const labels = ui[lang].linkLabels;
     news.map((item) => (
       <li class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 text-[0.95rem] leading-7">
         <span class="tabular-nums text-muted">{formatMonth(item.month, lang)}</span>
-        <span class={item.highlighted ? "text-red-700" : "text-ink/90"}>
+        <span class={item.highlighted ? "font-semibold text-red-700" : "text-ink/90"}>
           {lang === "zh" ? item.textZh : item.text}
+          {item.collaborator && (
+            <>
+              {collaboration.before}
+              <a
+                class="whitespace-nowrap rounded bg-teal-100 px-1.5 py-0.5 font-bold text-teal-900 underline decoration-teal-700/40 underline-offset-2 hover:decoration-teal-900"
+                href={item.collaborator.href}
+              >
+                {item.collaborator.name}
+              </a>
+              {collaboration.after}
+            </>
+          )}
           {item.links?.map((link) => (
             <>
               {" "}
