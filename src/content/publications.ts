@@ -1,3 +1,5 @@
+import { profile } from "./profile";
+
 // Author marks: * equal contribution, † corresponding author.
 // "Kuangji Zuo" is bolded automatically wherever it appears.
 
@@ -33,23 +35,14 @@ export type Publication = PublicationVenue & {
   basedOn?: RelatedPaper;
   tags: string[];
   image: string;
-  /** Optional clip shown on hover: public/videos/<clip>.mp4 (poster <clip>.jpg). Only for papers with an official video. */
+  /** Project preview under public/videos/<clip>.mp4, with a matching JPEG poster. */
   clip?: string;
   links: { label: string; href: string }[];
 };
 
-export type Section = {
-  title: string;
-  titleZh: string;
-  /** Sections without thumbnails render as a compact list. */
-  compact?: boolean;
-  papers: Publication[];
-};
-
-export const sections: Section[] = [
+const researchAreas: { title: string; papers: Publication[] }[] = [
   {
     title: "Humanoid Robotics",
-    titleZh: "人形机器人",
     papers: [
       {
         title: "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
@@ -63,6 +56,7 @@ export const sections: Section[] = [
         year: 2026,
         tags: ["Humanoid", "Loco-Manipulation", "Dexterous Manipulation", "Sim-to-Real"],
         image: "/images/humanoid-world-teaser.jpg",
+        clip: "humanoid-world",
         links: [
           { label: "Paper", href: "https://arxiv.org/abs/2612.11498" },
           { label: "Project", href: "https://humanoidworld.github.io/" },
@@ -91,7 +85,6 @@ export const sections: Section[] = [
   },
   {
     title: "Robot Learning and Control",
-    titleZh: "机器人学习与控制",
     papers: [
       {
         title: "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?",
@@ -103,6 +96,7 @@ export const sections: Section[] = [
         year: 2026,
         tags: ["Robot-Use Agent", "Trajectory Planning", "Precise Control"],
         image: "/images/superservo-precision.jpg",
+        clip: "superservo",
         links: [
           { label: "Paper", href: "https://arxiv.org/abs/2612.28275" },
           { label: "Project", href: "https://jiajindou.com/precise-control/" },
@@ -142,6 +136,7 @@ export const sections: Section[] = [
         },
         tags: ["Flow Matching", "VLA", "WAM", "One-Step"],
         image: "/images/delta-flow-teaser.jpg",
+        clip: "delta-flow",
         links: [
           { label: "Paper", href: "https://arxiv.org/abs/2610.15794" },
           { label: "Project", href: "https://zuo-kuangji.github.io/delta-flow/" },
@@ -202,7 +197,6 @@ export const sections: Section[] = [
   },
   {
     title: "Human-Robot Interaction",
-    titleZh: "人机交互",
     papers: [
       {
         title:
@@ -239,5 +233,51 @@ export const sections: Section[] = [
         ],
       },
     ],
+  },
+];
+
+type ListedPublication = Publication & { area: string };
+
+type PublicationSection = {
+  title: string;
+  titleZh: string;
+  papers: ListedPublication[];
+  collapsed?: boolean;
+};
+
+const contributions = researchAreas.flatMap(({ title, papers }) =>
+  papers.flatMap((paper) => {
+    const index = paper.authors.findIndex((author) => author.replace(/[*†‡]+$/, "") === profile.name);
+    if (index < 0) return [];
+
+    return [{
+      paper: { ...paper, area: title },
+      position: index + 1,
+      equalContribution: paper.authors[index].includes("*"),
+    }];
+  }),
+).sort((a, b) => a.position - b.position);
+
+export const sections: PublicationSection[] = [
+  {
+    title: "First on the author list",
+    titleZh: "第一署名",
+    papers: contributions.filter(({ position }) => position === 1).map(({ paper }) => paper),
+  },
+  {
+    title: "Co-first author",
+    titleZh: "共同第一作者",
+    papers: contributions.filter(({ position, equalContribution }) => position > 1 && equalContribution).map(({ paper }) => paper),
+  },
+  {
+    title: "Second or third author",
+    titleZh: "第二或第三作者",
+    papers: contributions.filter(({ position, equalContribution }) => position > 1 && position <= 3 && !equalContribution).map(({ paper }) => paper),
+  },
+  {
+    title: "Other co-authored papers",
+    titleZh: "其他合作论文",
+    papers: contributions.filter(({ position, equalContribution }) => position > 3 && !equalContribution).map(({ paper }) => paper),
+    collapsed: true,
   },
 ];

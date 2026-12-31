@@ -53,7 +53,7 @@ const structuredData = {
       datePublished: String(pub.year),
       publication: formatVenue(pub),
       citation: pub.basedOn?.href,
-      about: section.title,
+      about: pub.area,
       keywords: pub.tags.join(", "),
     })),
   ),

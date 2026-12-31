@@ -13,9 +13,9 @@
 | --- | --- | --- |
 | 简介、上手经验标签、联系方式 | `src/content/profile.ts` | `bio` / `handsOn` 是英文，`bioZh` / `handsOnZh` 是中文。简介支持 `**加粗**` 和 `[链接](https://...)`。 |
 | 动态（News） | `src/content/news.ts` | 每条写 `month`（如 `"2026-11"`）、英文 `text`、中文 `textZh`。最新的放最上面。 |
-| 论文 | `src/content/publications.ts` | 按板块分组。每篇写标题、作者、会议、标签、封面图和链接；作者里的 `Kuangji Zuo` 会自动加粗。`*` 共同一作，`†` 通讯作者。 |
+| 论文 | `src/content/publications.ts` | 每篇写标题、作者、会议、标签、封面图和链接。主页按 `Kuangji Zuo` 的署名位置和共同一作标记自动分组，其他合作论文默认折叠。`*` 共同一作，`†` 通讯作者。 |
 | 页面上的固定文字（标题、栏目名等） | `src/i18n.ts` | `en` 和 `zh` 各一份。 |
-| 论文封面图 / 悬停视频 | `public/images/`、`public/videos/` | 视频只给有官方视频的论文加：`<名字>.mp4` 和同名的 `<名字>.jpg` 封面。 |
+| 论文封面图 / 动态预览 | `public/images/`、`public/videos/` | 使用项目演示制作静音循环预览。将 `<名字>.mp4` 和同名的 `<名字>.jpg` 放入 `public/videos/`，再填入论文条目的 `clip`。桌面悬停或点击播放键可预览。 |
 
 改完后底部的 “Last updated” 在 `src/i18n.ts` 里顺手改一下日期。
 

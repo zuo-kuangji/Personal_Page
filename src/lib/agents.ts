@@ -10,7 +10,7 @@ export const plain = (md: string) => md.replace(/\*\*(.+?)\*\*/g, "$1").replace(
 export const summary = `${profile.name} (${profile.chineseName}) is a graduate researcher at MARS Lab, Nanyang Technological University (NTU), Singapore, advised by ${profile.advisor.name}. Research: embodied AI for humanoid robots, including vision-language-action (VLA) models, world action models (WAM), robot action generation (ODE Policy, Δ Flow Matching, UCA-Flow), humanoid locomotion, and gaze-based human-robot interaction (Gaze2Act). Builds and tests policies on real hardware, mainly humanoids with dexterous hands, including whole-body teleoperation and real-robot deployment.`;
 
 const authorLine = (authors: string[]) => authors.join(", ");
-const papers = sections.flatMap((section) => section.papers.map((pub) => ({ ...pub, section: section.title })));
+const papers = sections.flatMap((section) => section.papers);
 
 export function llmsTxt() {
   const lines = [
@@ -26,7 +26,7 @@ export function llmsTxt() {
     ...papers.map((pub) => {
       const links = pub.links.map((l) => `${l.label}: ${l.href}`).join(" · ");
       const related = pub.basedOn ? ` Builds on ${pub.basedOn.title} (${pub.basedOn.venue} ${pub.basedOn.year}): ${pub.basedOn.href}` : "";
-      return `- ${pub.title} — ${formatVenue(pub)}. Area: ${pub.section}. Tags: ${pub.tags.join(", ")}. ${links}${related}`;
+      return `- ${pub.title} — ${formatVenue(pub)}. Area: ${pub.area}. Tags: ${pub.tags.join(", ")}. ${links}${related}`;
     }),
     "",
     "## Links",

@@ -31,91 +31,166 @@ const mainLink = (links: { label: string; href: string }[]) =>
 </div>
 
 {
-  sections.map((section) => (
-    <div class="mt-10 first:mt-0">
-      <h3 class="mb-5 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-accent">{lang === "zh" ? section.titleZh : section.title}</h3>
-      <div class={section.compact ? "space-y-5" : "space-y-8"}>
-        {section.papers.map((pub) => (
-          <article class:list={[!section.compact && "grid gap-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6"]}>
-            {!section.compact && (
-              <a
-                href={mainLink(pub.links)}
-                class="group relative block self-start overflow-hidden rounded-md border border-rule bg-white"
-                data-hover-clip={pub.clip ? `/videos/${pub.clip}.mp4` : undefined}
-              >
-                <img
-                  class="aspect-[16/10] w-full object-contain p-1"
-                  src={pub.image}
-                  alt={pub.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-                {pub.clip && (
-                  <video
-                    class="absolute inset-0 h-full w-full bg-white object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-                    poster={`/videos/${pub.clip}.jpg`}
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    aria-hidden="true"
+  sections.filter((section) => section.papers.length > 0).map((section) => {
+    const Group = section.collapsed ? "details" : "section";
+    const Heading = section.collapsed ? "summary" : "h3";
+
+    return (
+      <Group class="mt-10">
+        <Heading class:list={[
+          "mb-5 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-accent",
+          section.collapsed && "cursor-pointer border-t border-rule pt-4",
+        ]}>
+          {lang === "zh" ? section.titleZh : section.title}
+        </Heading>
+        <div class="space-y-8">
+          {section.papers.map((pub) => (
+            <article class="grid gap-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+              <div class="relative self-start" data-preview={pub.clip ? `/videos/${pub.clip}.mp4` : undefined}>
+                <a
+                  href={mainLink(pub.links)}
+                  class="block overflow-hidden rounded-md border border-rule bg-white"
+                >
+                  <img
+                    class="aspect-[16/10] w-full object-contain p-1"
+                    src={pub.image}
+                    alt={pub.title}
+                    loading="lazy"
+                    decoding="async"
                   />
+                  {pub.clip && (
+                    <video
+                      class="preview-video pointer-events-none absolute inset-0 h-full w-full rounded-md border border-transparent bg-white object-cover transition-opacity duration-200 motion-reduce:transition-none"
+                      poster={`/videos/${pub.clip}.jpg`}
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+                {pub.clip && (
+                  <button
+                    type="button"
+                    class="preview-toggle absolute bottom-2 right-2 grid h-10 w-10 place-items-center rounded-full bg-black/75 text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    aria-label={`${t.playPreview}: ${pub.title}`}
+                    title={t.playPreview}
+                    data-play-label={t.playPreview}
+                    data-pause-label={t.pausePreview}
+                    data-paper={pub.title}
+                    hidden
+                  >
+                    <span class="preview-icon h-4 w-4 bg-current" aria-hidden="true"></span>
+                  </button>
                 )}
-              </a>
-            )}
-            <div>
-              <h4 class:list={["leading-snug text-ink", section.compact ? "font-medium" : "font-semibold"]}>
-                {pub.title}
-                {" "}
-                <VenueBadge venue={pub.venue} year={pub.year} lang={lang} />
-              </h4>
-              <div class="mt-1">
-                <Authors authors={pub.authors} />
               </div>
-              {pub.basedOn && (
-                <p class="mt-1 text-[0.88rem] leading-6 text-muted">
-                  {t.basedOn}{" "}
-                  <a class={linkClass} href={pub.basedOn.href}>{pub.basedOn.title}</a>{" "}
-                  <VenueBadge venue={pub.basedOn.venue} year={pub.basedOn.year} lang={lang} />
+              <div>
+                <h4 class="font-semibold leading-snug text-ink">
+                  {pub.title}
+                  {" "}
+                  <VenueBadge venue={pub.venue} year={pub.year} lang={lang} />
+                </h4>
+                <div class="mt-1">
+                  <Authors authors={pub.authors} />
+                </div>
+                {pub.basedOn && (
+                  <p class="mt-1 text-[0.88rem] leading-6 text-muted">
+                    {t.basedOn}{" "}
+                    <a class={linkClass} href={pub.basedOn.href}>{pub.basedOn.title}</a>{" "}
+                    <VenueBadge venue={pub.basedOn.venue} year={pub.basedOn.year} lang={lang} />
+                  </p>
+                )}
+                <p class="mt-0.5 text-[0.88rem] text-muted">
+                  {pub.links.map((link, index) => (
+                    <>
+                      {index > 0 && <span aria-hidden="true" class="mx-1.5 text-rule">/</span>}
+                      <a class={linkClass} href={link.href}>{labels[link.label] ?? link.label}</a>
+                    </>
+                  ))}
                 </p>
-              )}
-              <p class="mt-0.5 text-[0.88rem] text-muted">
-                {pub.links.map((link, index) => (
-                  <>
-                    {index > 0 && <span aria-hidden="true" class="mx-1.5 text-rule">/</span>}
-                    <a class={linkClass} href={link.href}>{labels[link.label] ?? link.label}</a>
-                  </>
-                ))}
-              </p>
-              <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Tags">
-                {pub.tags.map((tag) => (
-                  <li class="rounded bg-ink/[0.06] px-1.5 py-0.5 text-[0.72rem] font-medium text-muted">{tag}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  ))
+                <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Tags">
+                  {pub.tags.map((tag) => (
+                    <li class="rounded bg-ink/[0.06] px-1.5 py-0.5 text-[0.72rem] font-medium text-muted">{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Group>
+    );
+  })
 }
 
+<style>
+  .preview-toggle[hidden] {
+    display: none;
+  }
+
+  .preview-video {
+    opacity: 0;
+  }
+
+  [data-playing="true"] .preview-video {
+    opacity: 1;
+  }
+
+  .preview-icon {
+    clip-path: polygon(22% 0, 100% 50%, 22% 100%);
+  }
+
+  [data-playing="true"] .preview-icon {
+    clip-path: polygon(12% 0, 40% 0, 40% 100%, 62% 100%, 62% 0, 90% 0, 90% 100%, 12% 100%);
+  }
+</style>
+
 <script>
-  // Covers show the paper figure; hovering plays the clip (like a GIF). Clips load on first hover.
-  document.querySelectorAll<HTMLAnchorElement>("a[data-hover-clip]").forEach((link) => {
-    const video = link.querySelector("video");
-    if (!video) return;
-    const start = () => {
-      if (!video.src) video.src = link.dataset.hoverClip!;
-      video.play().catch(() => {});
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>("[data-preview]").forEach((cover) => {
+    const video = cover.querySelector("video")!;
+    const link = cover.querySelector("a")!;
+    const toggle = cover.querySelector<HTMLButtonElement>(".preview-toggle")!;
+    toggle.hidden = false;
+
+    let playingManually = false;
+
+    const updateToggle = (playing: boolean) => {
+      cover.dataset.playing = String(playing);
+      const label = playing ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
+      toggle.title = label!;
+      toggle.setAttribute("aria-label", `${label}: ${toggle.dataset.paper}`);
     };
-    const stop = () => {
+
+    const play = () => {
+      if (!video.getAttribute("src")) video.src = cover.dataset.preview!;
+      video.play().catch(() => {
+        playingManually = false;
+        updateToggle(false);
+      });
+    };
+
+    const stopAutomaticPreview = () => {
+      if (playingManually) return;
       video.pause();
-      video.currentTime = 0;
+      if (video.readyState) video.currentTime = 0;
     };
-    link.addEventListener("mouseenter", start);
-    link.addEventListener("mouseleave", stop);
-    link.addEventListener("focus", start);
-    link.addEventListener("blur", stop);
+
+    video.addEventListener("playing", () => updateToggle(true));
+    video.addEventListener("pause", () => updateToggle(false));
+    cover.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !reducedMotion.matches) play();
+    });
+    cover.addEventListener("pointerleave", stopAutomaticPreview);
+    link.addEventListener("focus", () => {
+      if (link.matches(":focus-visible") && !reducedMotion.matches) play();
+    });
+    link.addEventListener("blur", stopAutomaticPreview);
+    toggle.addEventListener("click", () => {
+      playingManually = video.paused;
+      if (playingManually) play();
+      else video.pause();
+    });
   });
 </script>
